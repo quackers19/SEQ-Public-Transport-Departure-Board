@@ -52,4 +52,70 @@ menu "Project Configuration"
         default "main"
         help
             Branch or tag used when dispatching the database workflow.
+
+    config DEPARTURE_DISPLAY_ENABLED
+        bool "Enable the ST7796 display"
+        default n
+        help
+            Initialize the 320x480 ST7796 display and LVGL. Set the display
+            GPIO assignments below to match the board wiring.
+
+    if DEPARTURE_DISPLAY_ENABLED
+
+    config DEPARTURE_DISPLAY_SCLK_GPIO
+        int "Display SPI SCLK GPIO"
+        range -1 48
+        default -1
+
+    config DEPARTURE_DISPLAY_MOSI_GPIO
+        int "Display SPI MOSI GPIO"
+        range -1 48
+        default -1
+
+    config DEPARTURE_DISPLAY_CS_GPIO
+        int "Display chip select GPIO"
+        range -1 48
+        default -1
+
+    config DEPARTURE_DISPLAY_DC_GPIO
+        int "Display data/command GPIO"
+        range -1 48
+        default -1
+
+    config DEPARTURE_DISPLAY_RESET_GPIO
+        int "Display reset GPIO"
+        range -1 48
+        default -1
+        help
+            Set to -1 if the display reset pin is not connected.
+
+    config DEPARTURE_DISPLAY_BACKLIGHT_GPIO
+        int "Display backlight GPIO"
+        range -1 48
+        default -1
+        help
+            Set to -1 if backlight control is not connected.
+
+    config DEPARTURE_DISPLAY_BACKLIGHT_ACTIVE_LEVEL
+        int "Backlight active level"
+        range 0 1
+        default 1
+
+    config DEPARTURE_DISPLAY_BGR
+        bool "Use BGR color order"
+        default n
+
+    config DEPARTURE_DISPLAY_SWAP_XY
+        bool "Swap display X/Y axes"
+        default n
+
+    config DEPARTURE_DISPLAY_MIRROR_X
+        bool "Mirror display X axis"
+        default n
+
+    config DEPARTURE_DISPLAY_MIRROR_Y
+        bool "Mirror display Y axis"
+        default n
+
+    endif
 endmenu

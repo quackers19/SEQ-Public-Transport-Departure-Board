@@ -30,6 +30,50 @@ dependencies:
       registry_url: https://components.espressif.com/
       type: service
     version: 1.7.19~2
+  espressif/cmake_utilities:
+    component_hash: 351350613ceafba240b761b4ea991e0f231ac7a9f59a9ee901f751bddc0bb18f
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=4.1'
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    version: 0.5.3
+  espressif/esp_lcd_st7796:
+    component_hash: cf252db91cd7b0928b0e03916047d1b90fde8502f9ed00328aa22587d37246a1
+    dependencies:
+    - name: espressif/cmake_utilities
+      registry_url: https://components.espressif.com
+      require: private
+      version: 0.*
+    - name: idf
+      require: private
+      version: '>=5.2'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    targets:
+    - esp32
+    - esp32s2
+    - esp32s3
+    - esp32p4
+    - esp32c3
+    version: 1.5.0
+  espressif/esp_lvgl_port:
+    component_hash: d16fdafdd68b6bd55f824fe8b63ccfad459c67edb00442c495666afaf462951b
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.2'
+    - name: lvgl/lvgl
+      registry_url: https://components.espressif.com
+      require: public
+      version: '>=8,<10'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 2.9.3
   idf:
     source:
       type: idf
@@ -78,9 +122,11 @@ dependencies:
 direct_dependencies:
 - chunlinboss/esp_sqlite3
 - espressif/cjson
+- espressif/esp_lcd_st7796
+- espressif/esp_lvgl_port
 - idf
 - lvgl/lvgl
 - nikas-belogolov/nanopb
-manifest_hash: c9cc4417c77e6e4e8c397c98e9b92530f793d43b689e5ff37cb8e26ca90f3570
+manifest_hash: 03b41a7568d8816fa9ac9c544a9878ae91cba3014a85996cdfbdc78f714b76fe
 target: esp32s3
 version: 3.0.0

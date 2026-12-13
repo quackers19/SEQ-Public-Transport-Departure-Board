@@ -8,12 +8,18 @@
 #include "gtfs-realtime.pb.h"
 #include "wifi_manager.h"
 #include "schedule_db_manager.h"
+#include "display_manager.h"
 
 
 static const char *TAG = "main";
 
 void app_main(void)
 {
+    esp_err_t display_err = display_manager_init();
+    if (display_err != ESP_OK) {
+        ESP_LOGE(TAG, "Display initialization failed: %s", esp_err_to_name(display_err));
+    }
+
     wifi_init();
     while (!wifi_is_connected()) {
         wifi_check_connection_manual();

@@ -21,3 +21,15 @@ partition and no OTA slots. Fast seek is enabled for FAT.
 - 320 by 480
 - uses st7796S driver chip
 - https://www.aliexpress.com/item/1005012065431651.html?spm=a2g0o.order_list.order_list_main.15.40cc1802sA5cra
+
+## Display setup
+
+The firmware uses Espressif's `esp_lcd_st7796` driver and `esp_lvgl_port` to
+connect the ST7796 panel to LVGL 9. Display support is disabled by default
+because the panel's GPIO wiring is board-specific. Run `idf.py menuconfig`,
+open **Project Configuration**, enable **ST7796 display**, then enter the
+display's SPI SCLK, MOSI, CS, and DC GPIOs. Set reset and backlight GPIOs to
+`-1` when those pins are not connected. Adjust the color-order and orientation
+options if the image appears incorrect.
+
+- default spi clock 20mhz
