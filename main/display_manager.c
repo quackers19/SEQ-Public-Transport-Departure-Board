@@ -137,8 +137,10 @@ esp_err_t display_manager_init(void)
         ESP_LOGE(TAG, "Failed to acquire LVGL lock");
         return ESP_FAIL;
     }
+
     lv_obj_t *label = lv_label_create(lv_screen_active());
     lv_label_set_text(label, "LVGL ready\nST7796 / 320x480");
+    lv_obj_set_style_text_font(label, &lv_font_montserrat_24, 0);
     lv_obj_center(label);
     lvgl_port_unlock();
 
