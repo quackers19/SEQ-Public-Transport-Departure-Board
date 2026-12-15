@@ -11,8 +11,12 @@
 #include "freertos/FreeRTOS.h"
 #include "lvgl.h"
 
-#define DISPLAY_H_RES 320
-#define DISPLAY_V_RES 480
+// #define DISPLAY_H_RES 320
+// #define DISPLAY_V_RES 480
+
+#define DISPLAY_H_RES 480
+#define DISPLAY_V_RES 320
+
 #define DISPLAY_BUFFER_LINES 40
 #define DISPLAY_SPI_CLOCK_HZ (20 * 1000 * 1000)
 
